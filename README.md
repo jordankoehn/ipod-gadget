@@ -44,7 +44,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- KERNEL_PATH=/home/andrew/pi-linux
 modprobe libcomposite
 insmod g_ipod_audio.ko
 insmod g_ipod_hid.ko
-insmod g_ipod_gadget.ko [swap_configs=0] [product_id=0x1297] [high_speed=1]
+insmod g_ipod_gadget.ko [swap_configs=0] [product_id=0x1297]
 
 #optional params
 swap_config: swap USB configurations. 
@@ -52,12 +52,6 @@ Might be useful when the dock sees only the Mass Storage configuation.
 
 product_id: override the usb product id.
 See doc/apple-usb.ids for the list of ids
-
-high_speed: advertise USB_SPEED_HIGH (default 1) instead of USB_SPEED_FULL.
-Needed on high-speed-only UDCs (the gadget core rejects a driver whose
-max_speed is below the UDC's maximum speed); hosts still negotiate the speed.
-Set to 0 for the previous USB_SPEED_FULL-only behaviour, e.g.
-`options g_ipod_gadget high_speed=0` in /etc/modprobe.d/.
 
 ```
 
@@ -74,8 +68,11 @@ Follow the instructions here: https://github.com/oandrew/ipod
 Now you can open a different terminal and test the playback!
 
 ```
-speaker-test -D plughw:CARD=iPodUSB,DEV=0 -c 2 -r 44100
+speaker-test -D plughw:CARD=iPodUSB,DEV=0 -c 2 -r 48000
 ```
+
+The iPodUSB PCM supports 48000 and 44100 Hz (`-r 44100` works too); send the
+same rate to the host with iAP `TrackNewAudioAttributes` (the client app).
 
 Let me know if you have any issues.
 
